@@ -8,7 +8,7 @@ $cert | Export-PfxCertificate -FilePath 'private.pfx' -Password $securePassword
 $cert | Export-Certificate -FilePath 'public.cer'
 ```
 
-Then, you want to update the tool to use your certificate. Edit file EncryptionToolOutput/appsettings.json. If you set store Location and certThumbprint it will use the certificate from the Store, otherwise it will use the files public.cer and private.pfx
+Then, you want to update the tool to use your certificate. Edit file EncryptionToolOutput/appsettings.json. If you set storeLocation and certThumbprint it will use the certificate from the Store, otherwise it will use the files public.cer and private.pfx
 
 Add a line in your app.(env).config with the value to encrypt. The attribute "encryptAttr" indicates what attribute needs to be encrypted, in this sample we want to encrypt the "value" attribute.
 ```
