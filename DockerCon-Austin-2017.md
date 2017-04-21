@@ -14,4 +14,5 @@ It is the promise of Docker Team to break the monolithic source code on componen
 * Rolling upgrades with rollback support
 * Secrets management writes the secrets in an in-memory file with the contents encrypted to reduce the risk of leaks.
 
-
+### Google Kubernetes
+It is an open source project with many of Docker CE and EE features. It has a different API than Docker Compose and Docker Swarm.
