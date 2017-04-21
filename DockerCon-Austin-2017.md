@@ -1,0 +1,17 @@
+### The Moby Project
+It is the promise of Docker Team to break the monolithic source code on components so vendors can contribute implementations, swap components, and build custom packages. Some vendors are Rancher Labs, Joyent, Aqua Security.
+
+### Docker Community Edition
+* Docker Engine to build images, run container in current machine, create docker network and register container instance in its internal DNS.
+* Docker Swarm to define hosts as managers or workers and execute the distributed deployment.
+
+### Docker Enterprise Edition (Datacenter)
+* Management of all app resources from a single web admin UI
+* LDAP/AD integration to bring your company directory and user accounts
+* Role Based Access Control (none, view only, container lifecycle, admin)
+* Image signing reduces risk of external parties tampering your image repository
+* Image security scanning reports well-known vulnerabilities on third-party code library version
+* Rolling upgrades with rollback support
+* Secrets management writes the secrets in an in-memory file with the contents encrypted to reduce the risk of leaks.
+
+
