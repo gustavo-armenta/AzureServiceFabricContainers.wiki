@@ -2,8 +2,9 @@
 It is the promise of Docker Team to break the monolithic source code on components so vendors can contribute implementations, swap components, and build custom packages. Some vendors are Rancher Labs, Joyent, Aqua Security.
 
 ### Docker Community Edition
-* Docker Engine to build images, run container in current machine, create docker network and register container instance in its internal DNS.
+* Docker Engine to build images, run container in current machine, create docker network and register container instance in internal docker network DNS.
 * Docker Swarm to define hosts as managers or workers and execute the distributed deployment.
+* Docker Compose to manage multi-containers defining networks, persistent data volumes, port mapping, and environment variables.
 
 ### Docker Enterprise Edition (Datacenter)
 * Management of all app resources from a single web admin UI
