@@ -1,5 +1,5 @@
 ### The Moby Project
-It is the promise of Docker Team to break the monolithic source code on components so vendors can contribute implementations, swap components, and build custom packages. Some vendors are Rancher Labs, Joyent, Aqua Security.
+[Moby](https://github.com/moby/moby) is the Docker company breaking its monolithic source code on components so other vendors can contribute implementations, swap components, and build custom packages. Some interested vendors are Rancher Labs and Joyent.
 
 ### Docker Community Edition
 * Docker Engine to build images, run container in current machine, create docker network and register container instance in internal docker network DNS.
