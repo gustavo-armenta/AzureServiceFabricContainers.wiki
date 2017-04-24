@@ -16,4 +16,12 @@ It is the promise of Docker Team to break the monolithic source code on componen
 * Secrets management writes the secrets in an in-memory file with the contents encrypted to reduce the risk of leaks.
 
 ### Google Kubernetes
-It is an open source project with many of Docker CE and EE features. It has a different API than Docker Compose and Docker Swarm.
+It is an open source project with many of Docker CE and EE features. It has a different API than Docker products.
+
+### Microsoft
+* Visual Studio 2017 supports full framework in windows container without running web.config transformations.
+* Visual Studio 2017 supports core framework in linux container
+* Visual Studio 2017 is adding core framework in windows container 
+* Windows Server 2016 supports Docker Engine
+* Windows Server 2016 is adding Docker Swarm
+* Azure Container Service is 
