@@ -24,4 +24,4 @@ It is an open source project with many of Docker CE and EE features. It has a di
 * Visual Studio 2017 is adding core framework in windows container 
 * Windows Server 2016 supports Docker Engine
 * Windows Server 2016 is adding Docker Swarm
-* Azure Container Service is 
+* Azure Container Service Engine is an open source github project (acs-engine) allowing to create clusters of Swarm, Kubernetes, or similar products. There is a sample template for linux in azure-quickstart-templates, they will provide another template for windows
