@@ -1,9 +1,9 @@
 ### The Moby Project
-[Moby](https://github.com/moby/moby) is the Docker company breaking its monolithic source code on components so other vendors can contribute implementations, swap components, and build custom packages. Some interested vendors are Rancher Labs and Joyent.
+[Moby](https://github.com/moby/moby) is the Docker engineering team breaking its monolithic source code on components so other vendors can contribute implementations, swap components, and build custom packages. Some interested vendors are Rancher Labs and Joyent. Going forward, Docker uses Moby to build Docker Engine.
 
 ### Docker Community Edition
 * Docker Engine to build images, run container in current machine, create docker network and register container instance in internal docker network DNS.
-* Docker [Swarm](https://github.com/docker/swarm) to define hosts as managers or workers and execute the distributed deployment.
+* Docker [Swarm](https://github.com/docker/swarm) to define clusters. At least 3 nodes are managers while the rest of nodes are workers. Manager nodes execute the distributed deployment on the worker nodes.
 * Docker [Compose](https://github.com/docker/compose) to manage multi-containers defining networks, persistent data volumes, port mapping, and environment variables.
 
 ### Docker Enterprise Edition (Datacenter)
@@ -23,10 +23,7 @@
 [Kubernetes](https://github.com/kubernetes/kubernetes) is an open source project with many of Docker CE and EE features. It has a different API than Docker products.
 
 ### Microsoft
-* Visual Studio 2017 supports full framework in windows container without running web.config transformations.
-* Visual Studio 2017 supports core framework in linux container
-* Visual Studio 2017 is adding core framework in windows container 
-* Windows Server 2016 supports Docker Engine
-* Windows Server 2016 is adding Docker Swarm
+* Visual Studio 2017 can debug windows and linux containers. It supports full framework in windows container without running web.config transformations. It supports core framework in linux container. It is adding core framework in windows container.
+* Windows Server 2016 supports Docker Engine and it is adding Docker Swarm
 * [acs-engine](https://github.com/Azure/acs-engine) allows to create clusters of Swarm, Kubernetes, or similar products. There is a sample template for linux in [azure-quickstart-templates](https://github.com/Azure/azure-quickstart-templates), they will provide another template for windows
 
