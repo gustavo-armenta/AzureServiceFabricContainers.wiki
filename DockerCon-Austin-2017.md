@@ -15,8 +15,12 @@ It is the promise of Docker Team to break the monolithic source code on componen
 * Rolling upgrades with rollback support
 * Secrets management writes the secrets in an in-memory file with the contents encrypted to reduce the risk of leaks.
 
+### Docker Cool Demos
+* [play-with-docker](http://labs.play-with-docker.com/) is a website with functionality to test containers and learn in a remote environment so you dont need to install any software on your machine
+* [Functions (FaaS)](http://blog.alexellis.io/functions-as-a-service/) is a similar product to Azure Functions and AWS Lambda
+
 ### Google Kubernetes
-It is an open source project with many of Docker CE and EE features. It has a different API than Docker products.
+[Kubernetes](https://github.com/kubernetes/kubernetes) is an open source project with many of Docker CE and EE features. It has a different API than Docker products.
 
 ### Microsoft
 * Visual Studio 2017 supports full framework in windows container without running web.config transformations.
@@ -26,6 +30,3 @@ It is an open source project with many of Docker CE and EE features. It has a di
 * Windows Server 2016 is adding Docker Swarm
 * [acs-engine](https://github.com/Azure/acs-engine) allows to create clusters of Swarm, Kubernetes, or similar products. There is a sample template for linux in [azure-quickstart-templates](https://github.com/Azure/azure-quickstart-templates), they will provide another template for windows
 
-### Online Tools
-* [play-with-docker](http://labs.play-with-docker.com/) is a website with functionality to test containers and learn in a remote environment so you dont need to install any software on your machine
-* [Functions (FaaS)](http://blog.alexellis.io/functions-as-a-service/) is a similar product to Azure Functions and AWS Lambda
