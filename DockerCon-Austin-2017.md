@@ -3,8 +3,8 @@ It is the promise of Docker Team to break the monolithic source code on componen
 
 ### Docker Community Edition
 * Docker Engine to build images, run container in current machine, create docker network and register container instance in internal docker network DNS.
-* Docker Swarm to define hosts as managers or workers and execute the distributed deployment.
-* Docker Compose to manage multi-containers defining networks, persistent data volumes, port mapping, and environment variables.
+* Docker [Swarm](https://github.com/docker/swarm) to define hosts as managers or workers and execute the distributed deployment.
+* Docker [Compose](https://github.com/docker/compose) to manage multi-containers defining networks, persistent data volumes, port mapping, and environment variables.
 
 ### Docker Enterprise Edition (Datacenter)
 * Management of all app resources from a single web admin UI
@@ -24,4 +24,8 @@ It is an open source project with many of Docker CE and EE features. It has a di
 * Visual Studio 2017 is adding core framework in windows container 
 * Windows Server 2016 supports Docker Engine
 * Windows Server 2016 is adding Docker Swarm
-* Azure Container Service Engine is an open source github project (acs-engine) allowing to create clusters of Swarm, Kubernetes, or similar products. There is a sample template for linux in azure-quickstart-templates, they will provide another template for windows
+* [acs-engine](https://github.com/Azure/acs-engine) allows to create clusters of Swarm, Kubernetes, or similar products. There is a sample template for linux in [azure-quickstart-templates](https://github.com/Azure/azure-quickstart-templates), they will provide another template for windows
+
+### Online Tools
+* [play-with-docker](http://labs.play-with-docker.com/) is a website with functionality to test containers and learn in a remote environment so you dont need to install any software on your machine
+* [Functions (FaaS)](http://blog.alexellis.io/functions-as-a-service/) is a similar product to Azure Functions and AWS Lambda
