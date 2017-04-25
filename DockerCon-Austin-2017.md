@@ -23,7 +23,15 @@
 [Kubernetes](https://github.com/kubernetes/kubernetes) is an open source project with many of Docker CE and EE features. It has a different API than Docker products.
 
 ### Microsoft
+* The new features should be available pretty soon after Build conference (May 12).
 * Visual Studio 2017 can debug windows and linux containers. It supports full framework in windows container without running web.config transformations. It supports core framework in linux container. It is adding core framework in windows container.
 * Windows Server 2016 supports Docker Engine and it is adding Docker Swarm
 * [acs-engine](https://github.com/Azure/acs-engine) allows to create clusters of Swarm, Kubernetes, or similar products. There is a sample template for linux in [azure-quickstart-templates](https://github.com/Azure/azure-quickstart-templates), they will provide another template for windows
 
+### Dell EMC
+[REX-Ray](https://github.com/codedellemc/rexray) is a Storage plugin to allow containers to mount disks from Azure, AWS, and many enterprise storage drivers.
+
+### Most interesting presentations
+* Liz Rice from Aqua Security wrote 80 lines of GoLang to demo the isolation features of a container
+* Image2Docker can generate a Dockerfile with python, npm module dependencies, and windows server features
+* [autopilotpattern](https://github.com/autopilotpattern/mysql) is creating Docker Compose files and container images to handle everything you expect from a clustered version of a product like mysql (recovery, replication, etc). 
