@@ -48,7 +48,7 @@ Open the config file again, notice the value is encrypted
 
 The config file contains encrypted values so it is safe to commit. Because SecureText is decoupled from config transformations, rename App.(env).config to (assemblyname).exe.config before commit and running build.
 
-Only people and Build Machines with access to the private certificate can decrypt the file. Running the build task will execute decrypt.
+Only people and Build Machines with access to the private certificate can decrypt the file. Running the build task will execute decrypt. Ideally, you want to keep the value encrypted and your application should have the code to decrypt the value in memory before using it. I wrote it this way so it can be used for third party code.
 ```
 .\ci.ps1 -task Build -configuration test-scus -version 0.1
 
