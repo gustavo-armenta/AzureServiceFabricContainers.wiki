@@ -8,28 +8,45 @@ $cert | Export-PfxCertificate -FilePath 'private.pfx' -Password $securePassword
 $cert | Export-Certificate -FilePath 'public.cer'
 ```
 
-Then, you want to update the tool to use your certificate. Edit file EncryptionToolOutput/appsettings.json. If you set storeLocation and certThumbprint it will use the certificate from the Store, otherwise it will use the files public.cer and private.pfx
+Update the tool to use your certificate. Edit file packages\SecureText.1.0.0\appsettings.json. If you set store location and thumbprint it will use the certificate from Certificate Store, otherwise it will use the files public.cer and private.pfx
 
-Add a line in your app.(env).config with the value to encrypt. The attribute "encryptAttr" indicates what attribute needs to be encrypted, in this sample we want to encrypt the "value" attribute.
+Create a file app.(env).config.securetext with the XPATH values to encrypt. Note: the tool can also encrypt values in JSON documents using JSONPath values. 
 ```
+<secureText>
+  <xpath>/configuration/appSettings/add[@key='secret']/@value</xpath>
+</secureText>
+```
+
+The sample above will encrypt appsetting with key="secret"
+```
+<?xml version="1.0" encoding="utf-8"?>
+<configuration xmlns:xdt="http://schemas.microsoft.com/XML-Document-Transform">
   <appSettings>
-    <add key="secret" value="plain text" encryptAttr="value" xdt:Transform="SetAttributes" xdt:Locator="Match(key)" />
+    <add key="environment" value="Test" xdt:Transform="SetAttributes" xdt:Locator="Match(key)" />
+    <add key="region" value="SouthCentralUS" xdt:Transform="SetAttributes" xdt:Locator="Match(key)" />
+    <add key="secret" value="plain text" xdt:Transform="SetAttributes" xdt:Locator="Match(key)" />
   </appSettings>
+</configuration>
 ```
 
-Update "function EncryptTask" and "function DecryptTask" in file "ci.ps1" to make sure it will process the config file you changed. Then run the command
+Run the command
 ```
 .\ci.ps1 -task Encrypt -configuration test-scus -version 0.1
 ```
 
-Open the config file again, notice the value is encrypted, it removed attribute "encryptAttr", and added attribute "decryptAttr".
+Open the config file again, notice the value is encrypted
 ```
+<?xml version="1.0" encoding="utf-8"?>
+<configuration xmlns:xdt="http://schemas.microsoft.com/XML-Document-Transform">
   <appSettings>
-    <add key="secret" value="WR6Hr0r01pUzDlp6dUedVeekitA80WhA3qpdm1r/AJypGNwOgiw8j/Ps8BHeDV5OHDJPlSrpaIH1Fnx1chuh1tc1oL8E1P73+6RceOv7edgVCCc4bZcZpPF78WWcAaTVWRjSHsUEJsSril+/kGUOXmj5YBZKpVidKL++Wi4jrDNLfUygCD/cZBSizdOz69S1PLgbw7VSek8Rea1s/AUt5GEokly+xib/Xnqz2pUJcuuLKN7yf/SDDDwbw+dhtsgq51f6DvR2QKLMkDKOvSxE6blnZlJbAIQ4pSqIUtjb7EcYJOc27Vc8WcisxwlIg9Uvl20lNTZqAPvQdnUuWyD4jg==" xdt:Transform="SetAttributes" xdt:Locator="Match(key)" decryptAttr="value" />
+    <add key="environment" value="Test" xdt:Transform="SetAttributes" xdt:Locator="Match(key)" />
+    <add key="region" value="SouthCentralUS" xdt:Transform="SetAttributes" xdt:Locator="Match(key)" />
+    <add key="secret" value="HuOxBz510J1MrIz7ZYqVOaUqi98sB0VUW91Y2dektkj4Q3z7mIi4/MyBWVbVgEt4H1hZabYz1iAwmUjwkG1ehM8zxaea/mslwFge4bwqvksn9x7ZvrleaTl+Cp12KjOl++ifux+wDsIZCYQ9kmimm+9kpXTAkNKOgnq68xXQYqbWSj4aJ9UFgzJal5DZHY7gUeMYHhjviz0S8FAPGfgSFzW65hcuEraM/XxO22D8E1Au30Lf8E9tuUaL1NZQllTb96hPHMWyl/WXAz7M+CPfKEgCtxK4wwn1YDD+uZaN4g8H4eVRqjhjagyKtYmMTw9UP4go/9C0xNj9lA/Om7N0hw==" xdt:Transform="SetAttributes" xdt:Locator="Match(key)" />
   </appSettings>
+</configuration>
 ```
 
-The config file contains encrypted values so it is safe to commit it in the source code where many developers will read it. Then, only people or Build Machines with access to the private certificate can decrypt and build your project.
+The config file contains encrypted values so it is safe to commit it in the source code where many developers will read it. Only people and Build Machines with access to the private certificate can decrypt the file.
 ```
 .\ci.ps1 -task Decrypt -configuration test-scus -version 0.1
 .\ci.ps1 -task Build -configuration test-scus -version 0.1
