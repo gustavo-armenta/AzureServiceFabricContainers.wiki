@@ -1,4 +1,4 @@
-You might have a very large development group or you might take contributions from the community. It's probably a good idea to protect connection string and credentials to access resources like Storage, Databases, and Messaging Systems. 
+You might have a very large development group or you might take contributions from the community. It's probably a good idea to protect connection strings and credentials to access resources like Storage, Databases, and Messaging Systems. 
 
 The first step is to create a certificate
  ```
@@ -8,7 +8,7 @@ $cert | Export-PfxCertificate -FilePath 'private.pfx' -Password $securePassword
 $cert | Export-Certificate -FilePath 'public.cer'
 ```
 
-Update the tool to use your certificate. Edit file packages\SecureText.1.0.0\appsettings.json. If you set store location and thumbprint it will use the certificate from Certificate Store, otherwise it will use the files public.cer and private.pfx
+Update SecureText tool to use your certificate. Edit file packages\SecureText.1.0.0\appsettings.json. If you set store location and thumbprint it will use the certificate from Certificate Store, otherwise it will use the files public.cer and private.pfx
 
 Create a file app.(env).config.securetext with the XPATH values to encrypt. Note: the tool can also encrypt values in JSON documents using JSONPath values. 
 ```
@@ -46,7 +46,9 @@ Open the config file again, notice the value is encrypted
 </configuration>
 ```
 
-The config file contains encrypted values so it is safe to commit. Only people and Build Machines with access to the private certificate can decrypt the file. Running the build task will execute decrypt.
+The config file contains encrypted values so it is safe to commit. Because SecureText is decoupled from config transformations, rename App.(env).config to (assemblyname).exe.config before commit and running build.
+
+Only people and Build Machines with access to the private certificate can decrypt the file. Running the build task will execute decrypt.
 ```
 .\ci.ps1 -task Build -configuration test-scus -version 0.1
 
