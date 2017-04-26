@@ -46,8 +46,11 @@ Open the config file again, notice the value is encrypted
 </configuration>
 ```
 
-The config file contains encrypted values so it is safe to commit it in the source code where many developers will read it. Only people and Build Machines with access to the private certificate can decrypt the file.
+The config file contains encrypted values so it is safe to commit. Only people and Build Machines with access to the private certificate can decrypt the file. Running the build task will execute decrypt.
 ```
-.\ci.ps1 -task Decrypt -configuration test-scus -version 0.1
 .\ci.ps1 -task Build -configuration test-scus -version 0.1
+
+...
+Saving changes to C:\ci\test-scus\ConsoleApp1\Package\ConsoleApp1.exe.config
+Decrypt completed
 ```
