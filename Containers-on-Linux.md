@@ -3,9 +3,11 @@ This info comes from watching the video:
 
 Namespaces
 * Container has a root directory that is a leaf directory on host file system
-* Container has its own list of processes
-* Container can mount a temp filesystem to write files in memory. Those files are not visible to host.
+* Container can mount a temporary file system to write files in memory. Files are not visible to host but can be leaked by reading /proc/pid/mounts
+* Container has its own list of processes and it is visible to host
 * Container has its own environment variables but can be leaked to host by reading /proc/pid/environ
 
 CGroups
-* 
+* Limit CPU usage
+* Limit memory usage
+* Limit number of processes
