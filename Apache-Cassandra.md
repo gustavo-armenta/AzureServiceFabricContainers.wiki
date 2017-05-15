@@ -7,6 +7,7 @@
 ```
 CREATE KEYSPACE killrvideo WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
 USE killrvideo;
+
 CREATE TABLE videos (
  video_id timeuuid,
  added_date timestamp,
@@ -17,4 +18,17 @@ CREATE TABLE videos (
 COPY videos FROM 'labwork/exercise-2/videos.csv' WITH HEADER=true;
 SELECT COUNT(*) FROM videos;
 SELECT * FROM videos LIMIT 10;
+
+CREATE TABLE videos_by_title_year (
+ title text,
+ added_year int,
+ added_date timestamp,
+ description text,
+ user_id uuid,
+ video_id uuid,
+ PRIMARY KEY ((title, added_year)));
+COPY videos_by_title_year FROM 'labwork/exercise-3/videos_by_title_year.csv' WITH HEADER=true;
+SELECT * FROM videos_by_title_year LIMIT 10;
+SELECT * FROM videos_by_title_year WHERE title='Chicago Demo';
+SELECT * FROM videos_by_title_year WHERE title='Chicago Demo' AND added_year=2015;
 ```
