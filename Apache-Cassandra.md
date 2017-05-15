@@ -2,7 +2,7 @@
 * Data replication in same datacenter takes 150ms
 * Data replication from US to Asia takes 750ms
 * Don't store large files. Cassandra has a 2GB limit per row. In reality, you should test and probably work with 100MB chunk size files.
-
+* Keep collection columns under 1,000 items.
 
 ```
 CREATE KEYSPACE killrvideo WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
@@ -31,4 +31,17 @@ COPY videos_by_title_year FROM 'labwork/exercise-3/videos_by_title_year.csv' WIT
 SELECT * FROM videos_by_title_year LIMIT 10;
 SELECT * FROM videos_by_title_year WHERE title='Chicago Demo';
 SELECT * FROM videos_by_title_year WHERE title='Chicago Demo' AND added_year=2015;
+
+CREATE TABLE videos_by_tag_year (
+ tag text,
+ added_year int,
+ video_id timeuuid,
+ added_date timestamp,
+ description text,
+ title text,
+ user_id uuid,
+ PRIMARY KEY ((tag), added_year, video_id)
+) WITH CLUSTERING ORDER BY (added_year desc, video_id asc);
+COPY videos_by_tag_year FROM 'labwork/exercise-4/videos_by_tag_year.csv' WITH HEADER=true;
+SELECT * FROM videos_by_tag_year LIMIT 10;
 ```
