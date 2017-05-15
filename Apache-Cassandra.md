@@ -63,4 +63,12 @@ CREATE TYPE video_encoding (
 ALTER TABLE videos ADD encoding frozen<video_encoding>;
 COPY videos (video_id, encoding) FROM 'labwork/exercise-5/videos_encoding.csv' WITH HEADER=true;
 SELECT * FROM videos LIMIT 10;
+
+CREATE TABLE videos_count_by_tag (
+ video_count counter,
+  tag text,
+  added_year int,
+  PRIMARY KEY (tag, added_year));
+SOURCE 'labwork/exercise-6/videos_count_by_tag.cql';
+SELECT * FROM videos_count_by_tag;
 ```
