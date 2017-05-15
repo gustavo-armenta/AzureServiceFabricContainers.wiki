@@ -44,4 +44,23 @@ CREATE TABLE videos_by_tag_year (
 ) WITH CLUSTERING ORDER BY (added_year desc, video_id asc);
 COPY videos_by_tag_year FROM 'labwork/exercise-4/videos_by_tag_year.csv' WITH HEADER=true;
 SELECT * FROM videos_by_tag_year LIMIT 10;
+
+DROP TABLE videos;
+CREATE TYPE video_encoding (
+ bit_rates set<text>,
+ encoding text,
+ height int,
+ width int);
+CREATE TABLE videos (
+ video_id timeuuid,
+ added_date timestamp,
+ description text,
+ tags set<text>,
+ title text,
+ user_id uuid,
+ PRIMARY KEY((video_id)));
+COPY videos FROM 'labwork/exercise-5/videos.csv' WITH HEADER=true;
+ALTER TABLE videos ADD encoding frozen<video_encoding>;
+COPY videos (video_id, encoding) FROM 'labwork/exercise-5/videos_encoding.csv' WITH HEADER=true;
+SELECT * FROM videos LIMIT 10;
 ```
