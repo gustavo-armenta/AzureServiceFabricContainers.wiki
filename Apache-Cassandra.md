@@ -6,7 +6,7 @@
 * Keep collection columns under 1,000 items
 * Create index lookup tables for collection columns
 * Create Data Aggregations by doing PK, Year, Month, Day, Hour, Counter, Sum
-* Use Batch to insert entity in many tables and counters
+* Use Batch to insert entity in many tables
 * Use UPDATE-WHERE-IF pattern to access data only once (e.g. reset password scenario)
 
 ```
