@@ -6,7 +6,7 @@
 * Keep collection columns under 1,000 items
 * Create index lookup tables for collection columns
 * Create Data Aggregations by doing PK, Year, Month, Day, Hour, Counter, Sum
-
+* Use Batch to insert entity in many tables and counters
 
 ```
 CREATE KEYSPACE killrvideo WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
