@@ -3,6 +3,7 @@
 * Data replication from US to Asia takes 750ms
 * Don't store large files. Cassandra has a 2GB limit per row. In reality, you should test and probably work with 100MB chunk size files.
 * Keep collection columns under 1,000 items.
+* Keep partition size under 100MB
 
 ```
 CREATE KEYSPACE killrvideo WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
