@@ -21,5 +21,5 @@ Run Container
 * Azure Service Fabric (fabric package, end of 2017 will support docker compose)
 * Amazon EC2 Container Service (ecs-cli compose translates docker compose to amazon api)
 * Google Container Engine (kubernetes)
-* VMware vSphere Integrated Containers (docker compose)
-* CloudFoundry Diego dockerapplifecycle (it does not have docker compose or any orchestrator)
+* VMware vSphere Integrated Containers (docker compose) [might not support windows containers yet]
+* CloudFoundry Diego dockerapplifecycle (no docker compose or any orchestrator) [might not support windows containers yet]
